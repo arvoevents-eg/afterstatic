@@ -1,0 +1,1662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Event — AFTERSTATIC</title>
+  <meta name="description" content="Event details, lineup and tickets for an AFTERSTATIC event in Alexandria.">
+  <link rel="canonical" href="CANONICAL_URL">
+  <link rel="icon" href="./assets/icons/favicon.svg">
+  <style>
+/* ==========================================================================
+   AFTERSTATIC — MASTER STYLESHEET
+   A multidisciplinary cultural ecosystem born in Alexandria.
+   ========================================================================== */
+
+/* ---------- Fonts ---------- */
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@300..700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+/* ---------- Design Tokens ---------- */
+:root {
+  /* Color */
+  --black:        #050505;
+  --black-soft:   #0b0b0b;
+  --black-elev:   #121212;
+  --white:        #f4f4f0;
+  --off-white:    #c9c9c2;
+  --silver:       #8a8a8a;
+  --silver-dim:   #4a4a4a;
+  --red:          #b40000;
+  --red-bright:   #e2001a;
+  --green-toxic:  #9aff6e;
+  --blue-cold:    #6ec8ff;
+  --line:         rgba(244, 244, 240, 0.14);
+  --line-strong:  rgba(244, 244, 240, 0.28);
+
+  /* Typography */
+  --font-display: 'Space Grotesk', 'Helvetica Neue', Arial, sans-serif;
+  --font-body:    'Inter', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono:    'IBM Plex Mono', 'Courier New', monospace;
+
+  /* Type scale — fluid */
+  --fs-hero:   clamp(3rem, 11vw, 9.5rem);
+  --fs-xl:     clamp(2.2rem, 6vw, 5rem);
+  --fs-lg:     clamp(1.6rem, 3.4vw, 2.75rem);
+  --fs-md:     clamp(1.15rem, 1.8vw, 1.5rem);
+  --fs-body:   clamp(0.95rem, 1.05vw, 1.05rem);
+  --fs-small:  0.8125rem;
+  --fs-micro:  0.6875rem;
+
+  /* Spacing */
+  --space-section: clamp(5rem, 12vw, 11rem);
+  --space-xl: clamp(2.5rem, 6vw, 6rem);
+  --space-lg: clamp(1.5rem, 3vw, 3rem);
+  --space-md: 1.5rem;
+  --space-sm: 0.75rem;
+  --margin-page: clamp(1.25rem, 4vw, 3.5rem);
+
+  /* Layout */
+  --radius: 2px;
+  --nav-h: 84px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-sharp: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ul, ol { margin: 0; }
+ul[class], ol[class] { list-style: none; padding: 0; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+body {
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+img, picture, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+input { font: inherit; color: inherit; background: none; }
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+/* ---------- Utility Type Classes ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+
+.meta {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.04em;
+  color: var(--off-white);
+}
+
+.display-hero {
+  font-size: var(--fs-hero);
+  text-transform: uppercase;
+}
+.display-xl { font-size: var(--fs-xl); text-transform: uppercase; }
+.display-lg { font-size: var(--fs-lg); }
+
+.accent-red { color: var(--red-bright); }
+.text-silver { color: var(--silver); }
+.text-off { color: var(--off-white); }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
+
+.skip-link {
+  position: fixed; top: -100%; left: var(--margin-page);
+  background: var(--white); color: var(--black);
+  padding: 0.75em 1.25em; z-index: 999; font-family: var(--font-mono);
+  font-size: var(--fs-small); transition: top 0.2s var(--ease);
+}
+.skip-link:focus { top: var(--space-md); }
+
+/* ---------- Layout Primitives ---------- */
+.wrap {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: var(--margin-page);
+}
+
+.section {
+  padding-block: var(--space-section);
+  position: relative;
+}
+
+.rule {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 0;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: var(--space-lg);
+  margin-bottom: var(--space-xl);
+  flex-wrap: wrap;
+}
+
+.grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: var(--space-md);
+}
+
+@media (max-width: 720px) {
+  .grid-12 { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 1em 1.75em;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease), border-color 0.35s var(--ease);
+  white-space: nowrap;
+}
+.btn-primary {
+  background: var(--white);
+  color: var(--black);
+  border-color: var(--white);
+}
+.btn-primary:hover { background: var(--red-bright); border-color: var(--red-bright); color: var(--white); }
+.btn-ghost {
+  background: transparent;
+  color: var(--white);
+  border-color: var(--line-strong);
+}
+.btn-ghost:hover { border-color: var(--white); }
+.btn-arrow { transition: transform 0.35s var(--ease); }
+.btn:hover .btn-arrow { transform: translateX(4px); }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+  padding-bottom: 2px;
+}
+.text-link::after {
+  content: '';
+  position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: currentColor;
+  transform: scaleX(0.3);
+  transform-origin: left;
+  opacity: 0.4;
+  transition: transform 0.4s var(--ease);
+}
+.text-link:hover::after { transform: scaleX(1); opacity: 1; }
+
+/* ---------- Grain Overlay ---------- */
+.grain {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain-shift 8s steps(8) infinite;
+}
+@keyframes grain-shift {
+  0%, 100% { transform: translate(0,0); }
+  10% { transform: translate(-1%,-2%); }
+  30% { transform: translate(2%,1%); }
+  50% { transform: translate(-2%,2%); }
+  70% { transform: translate(1%,-1%); }
+  90% { transform: translate(-1%,2%); }
+}
+
+/* ---------- Custom Cursor ---------- */
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--white);
+  pointer-events: none;
+  z-index: 999;
+  transform: translate(-50%, -50%);
+  transition: width 0.25s var(--ease), height 0.25s var(--ease), background 0.25s var(--ease), opacity 0.25s var(--ease);
+  mix-blend-mode: difference;
+  will-change: transform;
+}
+.cursor-label {
+  position: fixed;
+  top: 0; left: 0;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--black);
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0;
+  transition: opacity 0.2s var(--ease);
+  white-space: nowrap;
+}
+.cursor.is-expanded { width: 64px; height: 64px; background: var(--white); }
+.cursor.is-expanded ~ .cursor-label { opacity: 1; }
+@media (hover: none), (pointer: coarse) {
+  .cursor, .cursor-label { display: none; }
+}
+
+/* ---------- Navigation ---------- */
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 500;
+  height: var(--nav-h);
+  display: flex;
+  align-items: center;
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+.navbar.is-scrolled {
+  background: rgba(5,5,5,0.86);
+  backdrop-filter: blur(10px);
+  border-color: var(--line);
+}
+.navbar-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.logo {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+.nav-links {
+  display: flex;
+  gap: clamp(1.25rem, 2.5vw, 2.75rem);
+}
+.nav-links a {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  position: relative;
+  padding: 0.4em 0;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute; left: 0; bottom: 0;
+  width: 100%; height: 1px;
+  background: var(--white);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease);
+}
+.nav-links a:hover::after, .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
+.nav-cta { display: flex; align-items: center; gap: var(--space-lg); }
+.nav-cta .btn { padding: 0.75em 1.4em; }
+
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 28px;
+  z-index: 600;
+}
+.nav-toggle span {
+  height: 1px; width: 100%; background: var(--white);
+  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+.nav-toggle[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+.nav-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.nav-toggle[aria-expanded="true"] span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+.mobile-menu {
+  position: fixed;
+  inset: 0;
+  background: var(--black);
+  z-index: 450;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--margin-page);
+  transform: translateY(-100%);
+  transition: transform 0.5s var(--ease-sharp);
+}
+.mobile-menu.is-open { transform: translateY(0); }
+.mobile-menu-links {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4em;
+}
+.mobile-menu-links a {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 11vw, 4rem);
+  text-transform: uppercase;
+  padding-block: 0.15em;
+  border-bottom: 1px solid var(--line);
+}
+.mobile-menu-foot {
+  margin-top: var(--space-xl);
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+@media (max-width: 860px) {
+  .nav-links, .nav-cta .btn-ghost { display: none; }
+  .nav-toggle { display: flex; }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  min-height: 100svh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: var(--black);
+  overflow: hidden;
+}
+.hero-media {
+  position: absolute; inset: 0;
+  z-index: 0;
+}
+.hero-media video, .hero-media img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.55;
+  filter: grayscale(0.3) contrast(1.1);
+}
+.hero-media::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5,5,5,0.5) 0%, rgba(5,5,5,0.35) 40%, rgba(5,5,5,0.95) 100%);
+}
+.hero-content {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--margin-page) var(--space-xl);
+}
+.hero-eyebrow-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: var(--space-md);
+  flex-wrap: wrap;
+  gap: 0.5em;
+}
+.hero-title {
+  font-size: var(--fs-hero);
+  overflow: hidden;
+}
+.hero-title .line { display: block; overflow: hidden; }
+.hero-title .line span {
+  display: inline-block;
+  transform: translateY(110%);
+}
+.hero-sub {
+  margin-top: var(--space-lg);
+  max-width: 34ch;
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  color: var(--off-white);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 1.25;
+}
+.hero-cta-row {
+  display: flex;
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+  flex-wrap: wrap;
+}
+.scroll-indicator {
+  position: absolute;
+  bottom: var(--space-md);
+  right: var(--margin-page);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--silver);
+}
+.scroll-indicator .bar {
+  width: 1px; height: 34px;
+  background: var(--line-strong);
+  position: relative;
+  overflow: hidden;
+}
+.scroll-indicator .bar::after {
+  content: '';
+  position: absolute; top: -100%; left: 0;
+  width: 100%; height: 100%;
+  background: var(--white);
+  animation: scroll-pulse 2.2s var(--ease) infinite;
+}
+@keyframes scroll-pulse {
+  0% { top: -100%; }
+  60% { top: 100%; }
+  100% { top: 100%; }
+}
+@media (max-width: 720px) {
+  .scroll-indicator { display: none; }
+}
+
+/* subtle intentional glitch, used rarely */
+.glitch {
+  position: relative;
+  display: inline-block;
+}
+.glitch.is-active::before,
+.glitch.is-active::after {
+  content: attr(data-text);
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+}
+.glitch.is-active::before {
+  color: var(--red-bright);
+  clip-path: inset(20% 0 55% 0);
+  transform: translate(2px, -1px);
+  opacity: 0.7;
+}
+.glitch.is-active::after {
+  color: var(--blue-cold);
+  clip-path: inset(60% 0 10% 0);
+  transform: translate(-2px, 1px);
+  opacity: 0.6;
+}
+
+/* ---------- Manifesto ---------- */
+.manifesto-title {
+  font-size: var(--fs-xl);
+  text-transform: uppercase;
+  max-width: 16ch;
+}
+.manifesto-title .reveal-line { overflow: hidden; }
+.manifesto-body {
+  margin-top: var(--space-xl);
+  max-width: 46ch;
+  margin-left: auto;
+  font-size: var(--fs-md);
+  color: var(--off-white);
+  line-height: 1.5;
+}
+
+/* ---------- World Grid ---------- */
+.world-list { border-top: 1px solid var(--line); }
+.world-item {
+  display: grid;
+  grid-template-columns: 90px 1fr 1.4fr auto;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--line);
+  transition: background 0.4s var(--ease);
+  position: relative;
+}
+.world-item:hover { background: var(--black-soft); }
+.world-num { font-family: var(--font-mono); color: var(--silver); font-size: var(--fs-small); }
+.world-name {
+  font-size: clamp(1.6rem, 4vw, 2.75rem);
+  text-transform: uppercase;
+}
+.world-desc { color: var(--off-white); max-width: 40ch; }
+.world-arrow {
+  width: 40px; height: 40px;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease), background 0.4s var(--ease);
+}
+.world-item:hover .world-arrow { transform: rotate(45deg); background: var(--white); border-color: var(--white); }
+.world-item:hover .world-arrow svg { stroke: var(--black); }
+.world-arrow svg { transition: stroke 0.3s var(--ease); }
+
+@media (max-width: 860px) {
+  .world-item { grid-template-columns: 50px 1fr auto; row-gap: var(--space-sm); }
+  .world-desc { grid-column: 2 / 3; }
+}
+
+/* ---------- Events ---------- */
+.events-scroller {
+  display: flex;
+  gap: var(--space-md);
+  overflow-x: auto;
+  padding-bottom: var(--space-md);
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+  scrollbar-color: var(--silver-dim) transparent;
+}
+.events-scroller::-webkit-scrollbar { height: 4px; }
+.events-scroller::-webkit-scrollbar-thumb { background: var(--silver-dim); }
+
+.event-card {
+  scroll-snap-align: start;
+  flex: 0 0 clamp(280px, 32vw, 420px);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  background: var(--black-soft);
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease);
+}
+.event-card:hover { border-color: var(--line-strong); }
+.event-card-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: var(--black-elev);
+}
+.event-card-media img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(0.5) contrast(1.05);
+  transition: transform 0.7s var(--ease), filter 0.5s var(--ease);
+}
+.event-card:hover .event-card-media img { transform: scale(1.06); filter: grayscale(0) contrast(1.1); }
+.event-card-status {
+  position: absolute; top: var(--space-sm); left: var(--space-sm);
+  font-family: var(--font-mono); font-size: var(--fs-micro);
+  letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.4em 0.7em;
+  background: rgba(5,5,5,0.7);
+  border: 1px solid var(--line-strong);
+}
+.event-card-status.is-live { color: var(--red-bright); border-color: var(--red-bright); }
+.event-card-body {
+  padding: var(--space-md);
+  display: flex; flex-direction: column; gap: 0.6em;
+  flex: 1;
+}
+.event-card-genre { color: var(--silver); }
+.event-card-title {
+  font-size: clamp(1.2rem, 2.2vw, 1.6rem);
+  text-transform: uppercase;
+}
+.event-card-meta { display: flex; flex-direction: column; gap: 0.2em; color: var(--off-white); margin-top: auto; }
+.event-card-cta {
+  margin-top: var(--space-sm);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.event-card-cta svg { transition: transform 0.35s var(--ease); }
+.event-card:hover .event-card-cta svg { transform: translateX(4px); }
+
+.events-foot { margin-top: var(--space-xl); display: flex; justify-content: center; }
+
+/* Events page grid */
+.event-filters {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-xl);
+}
+.filter-btn {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.6em 1.1em;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  color: var(--silver);
+  transition: all 0.3s var(--ease);
+}
+.filter-btn:hover { color: var(--white); border-color: var(--white); }
+.filter-btn.is-active { background: var(--white); color: var(--black); border-color: var(--white); }
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-md);
+}
+.event-grid .event-card { flex: none; width: 100%; }
+.event-grid .event-card.is-past .event-card-media img { filter: grayscale(1) contrast(1) brightness(0.6); }
+.event-grid .event-card.is-past { opacity: 0.7; }
+
+.events-empty {
+  padding: var(--space-xl) 0;
+  color: var(--silver);
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+}
+
+/* ---------- Culture Split ---------- */
+.culture-split {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  align-items: center;
+}
+.culture-statement {
+  font-size: var(--fs-lg);
+  text-transform: uppercase;
+}
+.culture-media {
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  background: var(--black-elev);
+}
+.culture-media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.4) contrast(1.1); }
+.culture-copy { margin-top: var(--space-lg); color: var(--off-white); max-width: 42ch; }
+
+@media (max-width: 900px) {
+  .culture-split { grid-template-columns: 1fr; }
+  .culture-media { order: -1; }
+}
+
+/* ---------- Alexandria Full-Width ---------- */
+.alexandria {
+  position: relative;
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+.alexandria-media { position: absolute; inset: 0; }
+.alexandria-media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.55) contrast(1.15) brightness(0.55); }
+.alexandria-media::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5,5,5,0.75), rgba(5,5,5,0.45) 45%, rgba(5,5,5,0.9));
+}
+.alexandria-content { position: relative; z-index: 2; text-align: center; width: 100%; }
+.alexandria-title { font-size: var(--fs-xl); text-transform: uppercase; }
+.alexandria-body { margin-top: var(--space-md); font-size: var(--fs-md); color: var(--off-white); max-width: 42ch; margin-inline: auto; }
+.alexandria-foot {
+  margin-top: var(--space-xl);
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  font-size: var(--fs-md);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- Community ---------- */
+.community-title { font-size: var(--fs-xl); text-transform: uppercase; max-width: 20ch; }
+.community-copy { margin-top: var(--space-lg); color: var(--off-white); max-width: 46ch; }
+.community-form {
+  margin-top: var(--space-xl);
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.field {
+  flex: 1 1 240px;
+  border-bottom: 1px solid var(--line-strong);
+  padding-bottom: 0.6em;
+  transition: border-color 0.3s var(--ease);
+}
+.field:focus-within { border-color: var(--white); }
+.field label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--silver);
+  margin-bottom: 0.5em;
+}
+.field input {
+  width: 100%;
+  border: none;
+  font-size: var(--fs-md);
+  font-family: var(--font-body);
+}
+.field input::placeholder { color: var(--silver-dim); }
+.form-msg {
+  margin-top: var(--space-md);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  letter-spacing: 0.05em;
+  min-height: 1.2em;
+}
+.form-msg.is-success { color: var(--green-toxic); }
+.form-msg.is-error { color: var(--red-bright); }
+
+/* ---------- Journal ---------- */
+.journal-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+.journal-card { display: flex; flex-direction: column; gap: var(--space-sm); }
+.journal-media { aspect-ratio: 3/4; overflow: hidden; background: var(--black-elev); }
+.journal-media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.5); transition: transform 0.6s var(--ease); }
+.journal-card:hover .journal-media img { transform: scale(1.05); }
+.journal-title { font-size: var(--fs-md); text-transform: uppercase; margin-top: 0.2em; }
+
+@media (max-width: 1000px) { .journal-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .journal-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Social Strip ---------- */
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2px;
+}
+.social-tile {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: var(--black-elev);
+}
+.social-tile img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.6); transition: transform 0.5s var(--ease), filter 0.5s var(--ease); }
+.social-tile:hover img { transform: scale(1.08); filter: grayscale(0); }
+.social-tile-overlay {
+  position: absolute; inset: 0;
+  background: rgba(5,5,5,0.55);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity 0.35s var(--ease);
+}
+.social-tile:hover .social-tile-overlay { opacity: 1; }
+.social-foot { margin-top: var(--space-lg); display: flex; justify-content: center; }
+
+@media (max-width: 860px) { .social-grid { grid-template-columns: repeat(3, 1fr); } }
+
+/* ---------- Final CTA ---------- */
+.final-cta {
+  min-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--space-lg);
+}
+.final-cta-eyebrow { font-size: var(--fs-md); text-transform: uppercase; color: var(--silver); }
+.final-cta-title { font-size: clamp(3rem, 13vw, 10rem); text-transform: uppercase; }
+.final-cta-tags {
+  display: flex; gap: var(--space-md); flex-wrap: wrap; justify-content: center;
+  font-family: var(--font-mono); font-size: var(--fs-small);
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--silver);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding-block: var(--space-xl) var(--space-lg);
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  gap: var(--space-lg);
+  padding-bottom: var(--space-xl);
+}
+.footer-brand-tag { margin-top: var(--space-md); color: var(--off-white); max-width: 28ch; }
+.footer-col-title { font-family: var(--font-mono); font-size: var(--fs-micro); letter-spacing: 0.12em; text-transform: uppercase; color: var(--silver); margin-bottom: var(--space-sm); }
+.footer-col a { display: block; padding-block: 0.35em; font-family: var(--font-mono); font-size: var(--fs-small); letter-spacing: 0.05em; text-transform: uppercase; }
+.footer-bottom {
+  padding-top: var(--space-lg);
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm);
+  font-family: var(--font-mono); font-size: var(--fs-micro); letter-spacing: 0.05em; color: var(--silver);
+}
+
+@media (max-width: 860px) {
+  .footer-top { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .footer-top { grid-template-columns: 1fr; }
+}
+
+/* ---------- Scroll Reveal ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease), transform 0.9s var(--ease);
+}
+[data-reveal].is-visible { opacity: 1; transform: translateY(0); }
+[data-reveal-delay="1"] { transition-delay: 0.08s; }
+[data-reveal-delay="2"] { transition-delay: 0.16s; }
+[data-reveal-delay="3"] { transition-delay: 0.24s; }
+
+/* ---------- Page Transition Veil ---------- */
+.page-veil {
+  position: fixed; inset: 0;
+  background: var(--black);
+  z-index: 900;
+  transform: translateY(100%);
+  pointer-events: none;
+}
+.page-veil.is-leaving { transition: transform 0.45s var(--ease-sharp); transform: translateY(0); pointer-events: all; }
+body.is-entering .page-veil { transition: transform 0.5s var(--ease-sharp) 0.05s; transform: translateY(-100%); }
+
+/* ---------- Inner Page Hero (Events/About/Community/Contact) ---------- */
+.page-hero {
+  min-height: 62vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-top: var(--nav-h);
+  padding-bottom: var(--space-xl);
+  border-bottom: 1px solid var(--line);
+}
+.page-hero-title { font-size: clamp(3rem, 9vw, 6.5rem); text-transform: uppercase; }
+.page-hero-sub { margin-top: var(--space-md); font-family: var(--font-display); text-transform: uppercase; font-size: var(--fs-md); color: var(--silver); }
+
+/* ---------- Image treatment utility classes ---------- */
+.img-dark { filter: brightness(0.75) contrast(1.1); }
+.img-gray { filter: grayscale(1); }
+.img-red-overlay { position: relative; }
+.img-red-overlay::after {
+  content: ''; position: absolute; inset: 0;
+  background: rgba(180,0,0,0.18); mix-blend-mode: multiply;
+}
+.img-cinematic { filter: grayscale(0.35) contrast(1.15) saturate(0.85); }
+
+/* ---------- About page ---------- */
+.about-block { max-width: 62ch; }
+.about-title { font-size: var(--fs-xl); text-transform: uppercase; }
+.about-lead { margin-top: var(--space-lg); font-size: var(--fs-md); color: var(--off-white); }
+.dna-tags { display: flex; flex-wrap: wrap; gap: 0.6em; margin-top: var(--space-lg); }
+.dna-tag {
+  font-family: var(--font-mono); font-size: var(--fs-small);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  border: 1px solid var(--line-strong); padding: 0.5em 1em; border-radius: var(--radius);
+  color: var(--silver);
+}
+.pillar-list { border-top: 1px solid var(--line); margin-top: var(--space-xl); }
+.pillar {
+  padding: var(--space-lg) 0;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: var(--space-lg);
+}
+.pillar-name { font-size: var(--fs-md); text-transform: uppercase; color: var(--off-white); }
+.pillar-copy { color: var(--off-white); max-width: 60ch; }
+@media (max-width: 720px) {
+  .pillar { grid-template-columns: 1fr; gap: var(--space-sm); }
+}
+
+/* ---------- Community page feature list ---------- */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-xl);
+}
+.feature-card {
+  border-top: 1px solid var(--line-strong);
+  padding-top: var(--space-md);
+}
+.feature-name { font-size: var(--fs-md); text-transform: uppercase; }
+.feature-copy { margin-top: 0.5em; color: var(--off-white); }
+@media (max-width: 860px) { .feature-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .feature-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Event Detail Page ---------- */
+.event-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+.event-hero-media { position: absolute; inset: 0; }
+.event-hero-media img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(0.3) contrast(1.1) brightness(0.7); }
+.event-hero-media::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(5,5,5,0.2), rgba(5,5,5,0.95));
+}
+.event-hero-content { position: relative; z-index: 2; padding: var(--space-xl) var(--margin-page); width: 100%; }
+.event-hero-title { font-size: clamp(2.5rem, 8vw, 6rem); text-transform: uppercase; }
+.event-meta-row {
+  display: flex; flex-wrap: wrap; gap: var(--space-lg);
+  margin-top: var(--space-lg);
+  padding-top: var(--space-lg);
+  border-top: 1px solid var(--line);
+}
+.event-meta-item .eyebrow { margin-bottom: 0.4em; }
+.event-meta-item .meta { font-size: var(--fs-md); color: var(--white); font-family: var(--font-display); text-transform: uppercase; }
+
+.event-body-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: var(--space-xl);
+}
+.event-nav-anchor { display: flex; flex-direction: column; gap: 1px; position: sticky; top: calc(var(--nav-h) + var(--space-lg)); align-self: start; }
+.event-nav-anchor a {
+  font-family: var(--font-mono); font-size: var(--fs-small);
+  letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.9em 0; border-bottom: 1px solid var(--line); color: var(--silver);
+  transition: color 0.3s var(--ease), padding-left 0.3s var(--ease);
+}
+.event-nav-anchor a:hover { color: var(--white); padding-left: 0.4em; }
+.event-content-block { padding-block: var(--space-lg); border-bottom: 1px solid var(--line); }
+.event-content-block h2 { font-size: var(--fs-lg); text-transform: uppercase; margin-bottom: var(--space-md); }
+.event-content-block p { color: var(--off-white); max-width: 62ch; }
+.lineup-list { display: flex; flex-direction: column; gap: 0; }
+.lineup-item { display: flex; justify-content: space-between; padding: 0.9em 0; border-bottom: 1px solid var(--line); }
+.lineup-name { font-family: var(--font-display); text-transform: uppercase; font-size: var(--fs-md); }
+
+.faq-item { border-bottom: 1px solid var(--line); }
+.faq-q {
+  width: 100%; display: flex; justify-content: space-between; align-items: center;
+  padding: var(--space-md) 0; text-align: left;
+  font-family: var(--font-display); text-transform: uppercase; font-size: var(--fs-md);
+}
+.faq-q .plus { transition: transform 0.3s var(--ease); font-family: var(--font-mono); }
+.faq-item.is-open .faq-q .plus { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height 0.4s var(--ease);
+  color: var(--off-white);
+}
+.faq-a p { padding-bottom: var(--space-md); max-width: 60ch; }
+
+.sticky-ticket-cta {
+  display: none;
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  z-index: 400;
+  background: rgba(5,5,5,0.92);
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line-strong);
+  padding: var(--space-sm) var(--margin-page);
+  align-items: center; justify-content: space-between; gap: var(--space-sm);
+}
+@media (max-width: 720px) {
+  .event-body-grid { grid-template-columns: 1fr; }
+  .event-nav-anchor { position: static; flex-direction: row; flex-wrap: wrap; }
+  .sticky-ticket-cta { display: flex; }
+  .event-hero-content { padding-bottom: calc(var(--space-xl) + 70px); }
+}
+
+/* ---------- Contact page ---------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+}
+.contact-info-item { padding-block: var(--space-md); border-bottom: 1px solid var(--line); }
+.contact-info-item .eyebrow { margin-bottom: 0.4em; }
+.contact-info-item .meta { font-size: var(--fs-md); font-family: var(--font-display); text-transform: uppercase; color: var(--white); }
+@media (max-width: 860px) { .contact-grid { grid-template-columns: 1fr; } }
+
+/* ---------- 404-safe empty state ---------- */
+.placeholder-note {
+  font-family: var(--font-mono);
+  font-size: var(--fs-micro);
+  color: var(--silver-dim);
+  letter-spacing: 0.05em;
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="navbar">
+    <div class="wrap navbar-inner">
+      <a href="index.html" class="logo">AFTERSTATIC</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="events.html" aria-current="page">Events</a>
+        <a href="about.html#world">World</a>
+        <a href="community.html">Community</a>
+        <a href="about.html">About</a>
+      </nav>
+      <div class="nav-cta">
+        <a href="events.html" class="btn btn-ghost" data-cursor="VIEW">All Events</a>
+        <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu">
+    <nav class="mobile-menu-links" aria-label="Mobile">
+      <a href="events.html">Events</a>
+      <a href="about.html#world">World</a>
+      <a href="community.html">Community</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="mobile-menu-foot meta">
+      <span>ALEXANDRIA / EGYPT</span>
+      <span>EST. 2026</span>
+    </div>
+  </div>
+
+  <main id="main">
+    <section class="event-hero">
+      <div class="event-hero-media">
+        <img data-ev-image src="./assets/images/event-001.jpg" alt="Event artwork" loading="eager">
+      </div>
+      <div class="event-hero-content wrap">
+        <span class="eyebrow" data-ev-genre>GENRE</span>
+        <h1 class="event-hero-title" data-ev-title>AFTERSTATIC</h1>
+        <div class="event-meta-row">
+          <div class="event-meta-item">
+            <p class="eyebrow">Date</p>
+            <p class="meta" data-ev-date>—</p>
+          </div>
+          <div class="event-meta-item">
+            <p class="eyebrow">Time</p>
+            <p class="meta" data-ev-time>—</p>
+          </div>
+          <div class="event-meta-item">
+            <p class="eyebrow">Venue</p>
+            <p class="meta" data-ev-venue>—</p>
+          </div>
+          <div class="event-meta-item">
+            <p class="eyebrow">City</p>
+            <p class="meta" data-ev-location>—</p>
+          </div>
+          <div class="event-meta-item" style="margin-left:auto; display:flex; align-items:center;">
+            <a href="#" class="btn btn-primary" data-ev-ticket data-cursor="TICKETS">Get Tickets</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap event-body-grid">
+        <div>
+          <div class="event-content-block" id="about">
+            <h2>About the Event</h2>
+            <p data-ev-about>Event details are being finalized.</p>
+          </div>
+
+          <div class="event-content-block" id="artists">
+            <h2>Artists</h2>
+            <p>Lineup announcements roll out closer to the date. Follow AFTERSTATIC for the first reveal.</p>
+          </div>
+
+          <div class="event-content-block" id="lineup">
+            <h2>Lineup</h2>
+            <div class="lineup-list">
+              <div class="lineup-item"><span class="lineup-name">TBA</span><span class="meta">HEADLINE</span></div>
+              <div class="lineup-item"><span class="lineup-name">TBA</span><span class="meta">SUPPORT</span></div>
+              <div class="lineup-item"><span class="lineup-name">TBA</span><span class="meta">OPENING</span></div>
+            </div>
+          </div>
+
+          <div class="event-content-block" id="experience">
+            <h2>The Experience</h2>
+            <p>Sound, light and space are designed together for every AFTERSTATIC event. Expect a full sensory environment, not just a set list.</p>
+          </div>
+
+          <div class="event-content-block" id="location">
+            <h2>Location</h2>
+            <p>Venue address is confirmed closer to the event date and sent to ticket holders directly.</p>
+          </div>
+
+          <div class="event-content-block" id="faq">
+            <h2>FAQ</h2>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">What time do doors open?<span class="plus">+</span></button>
+              <div class="faq-a"><p>Doors and set times are confirmed in the lead-up to the event and shared with ticket holders.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">Is there an age restriction?<span class="plus">+</span></button>
+              <div class="faq-a"><p>Age policy varies by venue and is listed on the ticket page once tickets go live.</p></div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" aria-expanded="false">Are tickets refundable?<span class="plus">+</span></button>
+              <div class="faq-a"><p>Refund policy is set by the ticketing provider and detailed at checkout.</p></div>
+            </div>
+          </div>
+        </div>
+
+        <nav class="event-nav-anchor" aria-label="Event page sections">
+          <a href="#about">About</a>
+          <a href="#artists">Artists</a>
+          <a href="#lineup">Lineup</a>
+          <a href="#experience">Experience</a>
+          <a href="#location">Location</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-ticket-cta">
+    <span class="meta" data-sticky-title>AFTERSTATIC</span>
+    <a href="#" class="btn btn-primary" data-ev-ticket data-cursor="TICKETS">Get Tickets</a>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div>
+          <span class="logo">AFTERSTATIC</span>
+          <p class="footer-brand-tag">Born in Alexandria. Built for the culture. Designed for the world.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Navigate</p>
+          <a href="events.html">Events</a>
+          <a href="about.html#world">World</a>
+          <a href="community.html">Community</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Social</p>
+          <a href="#" target="_blank" rel="noopener">Instagram</a>
+          <a href="#" target="_blank" rel="noopener">TikTok</a>
+          <a href="#" target="_blank" rel="noopener">SoundCloud</a>
+          <a href="#" target="_blank" rel="noopener">Spotify</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-col-title">Legal</p>
+          <a href="#">Privacy</a>
+          <a href="#">Terms</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year></span> AFTERSTATIC</span>
+        <span>ALEXANDRIA, EGYPT</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+/* ==========================================================================
+   AFTERSTATIC — EVENTS.JS
+   Central event data source and dynamic rendering. Replace ASSETS paths
+   and event objects with real content when available — nothing here is
+   fetched from a live backend yet, so this is safe to edit directly.
+   ========================================================================== */
+
+/* ---------- Centralized asset configuration ---------- */
+const ASSETS = {
+  hero: './assets/images/hero.jpg',
+  alexandria: './assets/images/alexandria.jpg',
+  culture: './assets/images/culture.jpg',
+  worldEvents: './assets/images/world-events.jpg',
+  worldHouse: './assets/images/world-house.jpg',
+  journal01: './assets/images/journal-01.jpg',
+  journal02: './assets/images/journal-02.jpg',
+  journal03: './assets/images/journal-03.jpg',
+  journal04: './assets/images/journal-04.jpg',
+  social01: './assets/images/social-01.jpg',
+  social02: './assets/images/social-02.jpg',
+  social03: './assets/images/social-03.jpg',
+  social04: './assets/images/social-04.jpg',
+  social05: './assets/images/social-05.jpg',
+  social06: './assets/images/social-06.jpg',
+  event001: './assets/images/event-001.jpg',
+  event002: './assets/images/event-002.jpg',
+  event003: './assets/images/event-003.jpg',
+  event004: './assets/images/event-004.jpg',
+};
+
+/* ---------- Event data architecture ---------- */
+/* Real dates, lineups, prices and ticket links are unknown — every value
+   below is a clearly-marked placeholder ready to be replaced. */
+const events = [
+  {
+    id: 'afterstatic-007',
+    number: '007',
+    title: 'AFTERSTATIC 007',
+    genre: 'TECHNO',
+    date: 'TBA',
+    time: 'TBA',
+    location: 'ALEXANDRIA',
+    venue: 'VENUE TBA',
+    image: ASSETS.event001,
+    status: 'UPCOMING',
+    ticketUrl: 'TICKET_URL',
+    about: 'Details for this edition are being finalized. Check back for the full lineup, venue and ticket release.',
+  },
+  {
+    id: 'afterstatic-house-sessions',
+    number: '008',
+    title: 'AFTERSTATIC HOUSE SESSIONS',
+    genre: 'ELECTRONIC',
+    date: 'TBA',
+    time: 'TBA',
+    location: 'ALEXANDRIA',
+    venue: 'VENUE TBA',
+    image: ASSETS.event002,
+    status: 'UPCOMING',
+    ticketUrl: 'TICKET_URL',
+    about: 'An intimate session inside the AFTERSTATIC HOUSE. Capacity is limited. Further information to be announced.',
+  },
+  {
+    id: 'afterstatic-special-01',
+    number: '009',
+    title: 'AFTERSTATIC SPECIAL',
+    genre: 'SPECIAL',
+    date: 'TBA',
+    time: 'TBA',
+    location: 'ALEXANDRIA',
+    venue: 'VENUE TBA',
+    image: ASSETS.event003,
+    status: 'UPCOMING',
+    ticketUrl: 'TICKET_URL',
+    about: 'A one-off format outside the usual series. Concept, artists and venue to be revealed.',
+  },
+  {
+    id: 'afterstatic-006',
+    number: '006',
+    title: 'AFTERSTATIC 006',
+    genre: 'TECHNO',
+    date: 'PAST',
+    time: '',
+    location: 'ALEXANDRIA',
+    venue: 'VENUE TBA',
+    image: ASSETS.event004,
+    status: 'PAST',
+    ticketUrl: '#',
+    about: 'A past edition of the AFTERSTATIC series. Archive documentation to follow.',
+  },
+];
+
+/* Expose for event.js and inline use */
+window.AFTERSTATIC_EVENTS = events;
+window.AFTERSTATIC_ASSETS = ASSETS;
+
+function statusMarkup(status) {
+  const live = status === 'LIVE';
+  return `<span class="event-card-status${live ? ' is-live' : ''}">${status}</span>`;
+}
+
+function eventCardHTML(ev, opts = {}) {
+  const isPast = ev.status === 'PAST';
+  return `
+  <a class="event-card${isPast ? ' is-past' : ''}" href="event.html?id=${encodeURIComponent(ev.id)}" data-genre="${ev.genre}" data-status="${ev.status}" data-cursor="VIEW">
+    <div class="event-card-media">
+      <img src="${ev.image}" alt="${ev.title} — event artwork" loading="lazy" decoding="async">
+      ${statusMarkup(ev.status)}
+    </div>
+    <div class="event-card-body">
+      <span class="eyebrow event-card-genre">${ev.genre}</span>
+      <h3 class="event-card-title">${ev.title}</h3>
+      <div class="event-card-meta meta">
+        <span>${ev.date}${ev.time ? ' \u2014 ' + ev.time : ''}</span>
+        <span>${ev.location}</span>
+      </div>
+      <div class="event-card-cta">
+        <span class="text-link">${isPast ? 'VIEW RECAP' : 'GET TICKETS'}</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 19L19 5M19 5H8M19 5V16" stroke="currentColor" stroke-width="1.5"/></svg>
+      </div>
+    </div>
+  </a>`;
+}
+
+/* ---------- Homepage scroller ---------- */
+function renderHomeEvents() {
+  const target = document.querySelector('[data-events-scroller]');
+  if (!target) return;
+  const upcoming = events.filter((e) => e.status !== 'PAST');
+  target.innerHTML = upcoming.map((ev) => eventCardHTML(ev)).join('');
+}
+
+/* ---------- Events page grid + filtering ---------- */
+function renderEventsGrid(filter = 'ALL') {
+  const target = document.querySelector('[data-event-grid]');
+  const empty = document.querySelector('[data-events-empty]');
+  if (!target) return;
+
+  let filtered = events;
+  if (filter === 'UPCOMING') filtered = events.filter((e) => e.status === 'UPCOMING' || e.status === 'LIVE');
+  else if (filter === 'PAST') filtered = events.filter((e) => e.status === 'PAST');
+  else if (filter !== 'ALL') filtered = events.filter((e) => e.genre === filter);
+
+  target.innerHTML = filtered.map((ev) => eventCardHTML(ev)).join('');
+  if (empty) empty.hidden = filtered.length !== 0;
+}
+
+function initEventFilters() {
+  const filterBtns = document.querySelectorAll('[data-filter]');
+  if (!filterBtns.length) return;
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach((b) => b.classList.remove('is-active'));
+      btn.classList.add('is-active');
+      renderEventsGrid(btn.getAttribute('data-filter'));
+    });
+  });
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderHomeEvents();
+  if (document.querySelector('[data-event-grid]')) {
+    renderEventsGrid('ALL');
+    initEventFilters();
+  }
+});
+
+
+/* ==========================================================================
+   AFTERSTATIC — EVENT.JS
+   Populates the reusable event detail template from the shared event data
+   (see events.js) based on the ?id= query parameter, and wires the FAQ
+   accordion + sticky ticket CTA.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const events = window.AFTERSTATIC_EVENTS || [];
+    const params = new URLSearchParams(window.location.search);
+    const id = params.get('id');
+    const ev = events.find((e) => e.id === id) || events[0];
+
+    if (!ev) return;
+
+    const setText = (selector, value) => {
+      document.querySelectorAll(selector).forEach((el) => { el.textContent = value; });
+    };
+    const setAttr = (selector, attr, value) => {
+      document.querySelectorAll(selector).forEach((el) => { el.setAttribute(attr, value); });
+    };
+
+    document.title = `${ev.title} — AFTERSTATIC`;
+    setText('[data-ev-title]', ev.title);
+    setText('[data-ev-genre]', ev.genre);
+    setText('[data-ev-date]', ev.date);
+    setText('[data-ev-time]', ev.time || 'TBA');
+    setText('[data-ev-location]', ev.location);
+    setText('[data-ev-venue]', ev.venue);
+    setText('[data-ev-about]', ev.about);
+    setAttr('[data-ev-image]', 'src', ev.image);
+    setAttr('[data-ev-image]', 'alt', ev.title + ' — event artwork');
+
+    document.querySelectorAll('[data-ev-ticket]').forEach((el) => {
+      if (ev.status === 'PAST') {
+        el.textContent = 'EVENT ENDED';
+        el.classList.add('btn-ghost');
+        el.removeAttribute('href');
+        el.setAttribute('aria-disabled', 'true');
+      } else {
+        el.setAttribute('href', ev.ticketUrl);
+        if (ev.ticketUrl === 'TICKET_URL') {
+          el.setAttribute('data-note', 'Ticket link to be announced');
+        }
+      }
+    });
+
+    /* Sticky mobile CTA mirrors title + ticket state */
+    const stickyTitle = document.querySelector('[data-sticky-title]');
+    if (stickyTitle) stickyTitle.textContent = ev.title;
+  });
+
+  /* ---------- FAQ accordion ---------- */
+  document.querySelectorAll('.faq-item').forEach((item) => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    if (!q || !a) return;
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+      document.querySelectorAll('.faq-item.is-open').forEach((openItem) => {
+        if (openItem !== item) {
+          openItem.classList.remove('is-open');
+          const openA = openItem.querySelector('.faq-a');
+          if (openA) openA.style.maxHeight = null;
+          openItem.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+        }
+      });
+      if (isOpen) {
+        item.classList.remove('is-open');
+        a.style.maxHeight = null;
+        q.setAttribute('aria-expanded', 'false');
+      } else {
+        item.classList.add('is-open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+        q.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+})();
+
+
+/* ==========================================================================
+   AFTERSTATIC — MAIN.JS
+   Shared behavior across every page: navigation, cursor, grain, scroll
+   reveals, page transitions, forms, footer year.
+   ========================================================================== */
+
+(function () {
+  'use strict';
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+
+  /* ---------- Footer year ---------- */
+  document.querySelectorAll('[data-year]').forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ---------- Sticky / transparent navbar ---------- */
+  const navbar = document.querySelector('.navbar');
+  if (navbar) {
+    const setScrolled = () => {
+      navbar.classList.toggle('is-scrolled', window.scrollY > 40);
+    };
+    setScrolled();
+    window.addEventListener('scroll', setScrolled, { passive: true });
+  }
+
+  /* ---------- Mobile menu ---------- */
+  const navToggle = document.querySelector('.nav-toggle');
+  const mobileMenu = document.querySelector('.mobile-menu');
+  if (navToggle && mobileMenu) {
+    navToggle.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('is-open');
+      navToggle.setAttribute('aria-expanded', String(isOpen));
+      document.body.style.overflow = isOpen ? 'hidden' : '';
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.remove('is-open');
+        navToggle.setAttribute('aria-expanded', 'false');
+        document.body.style.overflow = '';
+      });
+    });
+  }
+
+  /* ---------- Grain overlay (inject once) ---------- */
+  if (!document.querySelector('.grain')) {
+    const grain = document.createElement('div');
+    grain.className = 'grain';
+    grain.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(grain);
+  }
+
+  /* ---------- Custom cursor (desktop only) ---------- */
+  if (!isTouch && !reduceMotion) {
+    const cursor = document.createElement('div');
+    cursor.className = 'cursor';
+    cursor.setAttribute('aria-hidden', 'true');
+    const cursorLabel = document.createElement('div');
+    cursorLabel.className = 'cursor-label';
+    cursorLabel.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(cursor);
+    document.body.appendChild(cursorLabel);
+
+    let mouseX = 0, mouseY = 0, curX = 0, curY = 0;
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      cursorLabel.style.left = mouseX + 'px';
+      cursorLabel.style.top = mouseY + 'px';
+    });
+    const tick = () => {
+      curX += (mouseX - curX) * 0.18;
+      curY += (mouseY - curY) * 0.18;
+      cursor.style.left = curX + 'px';
+      cursor.style.top = curY + 'px';
+      requestAnimationFrame(tick);
+    };
+    tick();
+
+    document.querySelectorAll('[data-cursor]').forEach((el) => {
+      const label = el.getAttribute('data-cursor');
+      el.addEventListener('mouseenter', () => {
+        cursor.classList.add('is-expanded');
+        cursorLabel.textContent = label || '';
+      });
+      el.addEventListener('mouseleave', () => {
+        cursor.classList.remove('is-expanded');
+        cursorLabel.textContent = '';
+      });
+    });
+  }
+
+  /* ---------- Hero text stagger reveal ---------- */
+  document.querySelectorAll('.hero-title .line span').forEach((span, i) => {
+    span.style.transitionDelay = (i * 0.06) + 's';
+  });
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      document.querySelectorAll('.hero-title .line span').forEach((span) => {
+        span.style.transition = reduceMotion ? 'none' : 'transform 0.9s cubic-bezier(0.22,1,0.36,1)';
+        span.style.transform = 'translateY(0)';
+      });
+    });
+  });
+
+  /* ---------- Scroll reveal via IntersectionObserver ---------- */
+  const revealEls = document.querySelectorAll('[data-reveal]');
+  if (revealEls.length) {
+    if (reduceMotion) {
+      revealEls.forEach((el) => el.classList.add('is-visible'));
+    } else {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+      revealEls.forEach((el) => observer.observe(el));
+    }
+  }
+
+  /* ---------- Rare, intentional glitch on selected elements ---------- */
+  document.querySelectorAll('.glitch').forEach((el) => {
+    if (reduceMotion) return;
+    const trigger = () => {
+      el.classList.add('is-active');
+      setTimeout(() => el.classList.remove('is-active'), 220);
+    };
+    el.addEventListener('mouseenter', trigger);
+    // one ambient glitch shortly after load, rare and controlled
+    setTimeout(trigger, 2400 + Math.random() * 3000);
+  });
+
+  /* ---------- Page transitions ---------- */
+  const veil = document.createElement('div');
+  veil.className = 'page-veil';
+  veil.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(veil);
+  document.body.classList.add('is-entering');
+
+  if (!reduceMotion) {
+    document.querySelectorAll('a[href]').forEach((link) => {
+      const url = link.getAttribute('href');
+      if (!url || url.startsWith('#') || url.startsWith('http') || url.startsWith('mailto') || link.target === '_blank') return;
+      link.addEventListener('click', (e) => {
+        if (e.metaKey || e.ctrlKey) return;
+        e.preventDefault();
+        veil.classList.add('is-leaving');
+        setTimeout(() => { window.location.href = url; }, 420);
+      });
+    });
+  }
+
+  /* ---------- Newsletter / community form validation ---------- */
+  document.querySelectorAll('[data-newsletter-form]').forEach((form) => {
+    const msg = form.querySelector('[data-form-msg]');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const emailField = form.querySelector('input[type="email"]');
+      const email = emailField ? emailField.value.trim() : '';
+      const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      if (!valid) {
+        if (msg) {
+          msg.textContent = 'ENTER A VALID EMAIL ADDRESS.';
+          msg.className = 'form-msg is-error';
+        }
+        emailField && emailField.focus();
+        return;
+      }
+      if (msg) {
+        msg.textContent = 'YOU\u2019RE IN. WELCOME TO THE WORLD.';
+        msg.className = 'form-msg is-success';
+      }
+      form.reset();
+    });
+  });
+
+  /* ---------- Contact form (placeholder, no backend) ---------- */
+  document.querySelectorAll('[data-contact-form]').forEach((form) => {
+    const msg = form.querySelector('[data-form-msg]');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (msg) {
+        msg.textContent = 'MESSAGE RECEIVED. WE\u2019LL BE IN TOUCH.';
+        msg.className = 'form-msg is-success';
+      }
+      form.reset();
+    });
+  });
+
+})();
+
+  </script>
+</body>
+</html>
